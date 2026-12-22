@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2C1321">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>بيني وبينك — ٢٠٠ سؤال نقعد نتكلم بيهم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C1321'/%3E%3Cpath d='M32 47c-9-6-16-11-16-18a8 8 0 0116-3 8 8 0 0116 3c0 7-7 12-16 18z' fill='%23E9674F'/%3E%3C/svg%3E">
+<style>:root{
+  --bg1:#2C1321; --bg2:#371827; --bg3:#1E0C16;
+  --cream:#FFF4E8; --card:#FFF7EC; --card2:#FBE6D0;
+  --ink:#2C1220; --ink2:#3A1B27;
+  --coral:#F08262; --coral2:#D9504A; --gold:#E7B25E; --rose:#F2A6A0;
+  --line:rgba(255,244,232,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Cairo',system-ui,sans-serif; direction:rtl; color:var(--cream);
+  background:
+    radial-gradient(120vw 90vh at 88% -8%, rgba(233,103,79,.38), transparent 62%),
+    radial-gradient(90vw 70vh at 6% 18%, rgba(231,178,94,.16), transparent 62%),
+    radial-gradient(120vw 100vh at 52% 112%, rgba(194,85,79,.30), transparent 62%),
+    linear-gradient(158deg,var(--bg1) 0%,var(--bg2) 46%,var(--bg3) 100%);
+  background-attachment:fixed; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#app{min-height:100dvh;position:relative;overflow-x:hidden}
+.screen{
+  position:relative; min-height:100dvh; display:flex; flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 22px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);
+  max-width:560px; margin:0 auto; width:100%;
+  animation:screenIn .42s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hidden{display:none !important}
+.glow{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.screen>:not(.glow){position:relative;z-index:1}
+
+/* ---------- home ---------- */
+.brand{display:flex;flex-direction:column;align-items:center;margin-top:0}
+.mark{width:48px;height:48px;margin-bottom:6px}
+h1{font-weight:700;font-size:41px;letter-spacing:-.02em;line-height:1.15;
+  background:linear-gradient(180deg,#FFF9F1,#F6D9C4 70%,#E9B79B);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:14px;margin-top:3px;color:rgba(255,244,232,.72)}
+.deck{position:relative;height:150px;margin-top:16px}
+.dcard{position:absolute;left:50%;top:0;width:236px;height:124px;border-radius:22px;padding:14px 16px;
+  box-shadow:0 20px 34px -16px rgba(0,0,0,.65)}
+.dcard .lab{font-size:10px;font-weight:700;letter-spacing:.04em;opacity:.55;margin-bottom:6px}
+.dcard .q{font-size:13.5px;font-weight:600;line-height:1.4}
+.d1{transform:translateX(-50%) rotate(-7deg) translate(50px,10px);background:linear-gradient(160deg,#F3C6A6,#E7A579);color:#5A2A1C;opacity:.9}
+.d2{transform:translateX(-50%) rotate(7deg) translate(-50px,10px);background:linear-gradient(160deg,#F2A6A0,#DE7C7E);color:#4A1626;opacity:.92}
+.d3{transform:translateX(-50%) rotate(-1deg);background:linear-gradient(160deg,#FFF7EC,#FBE6D0);color:#3A1B27;z-index:3}
+.d3 .q{font-size:13.5px}
+.namefield{display:flex;align-items:center;gap:10px;background:rgba(255,244,232,.06);border:1.5px solid var(--line);
+  border-radius:16px;padding:10px 14px;margin-top:12px}
+.namefield input{flex:1;background:none;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:15px}
+.namefield input::placeholder{color:rgba(255,244,232,.38)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:18px;
+  font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;transition:transform .12s ease, filter .2s}
+.btn:active{transform:scale(.975)}
+.btn-primary{background:linear-gradient(135deg,var(--coral) 0%,var(--coral2) 60%,#C9433F 100%);color:#FFF8F0;
+  padding:17px 20px;box-shadow:0 18px 34px -14px rgba(226,85,75,.75), inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-ghost{background:rgba(255,244,232,.07);border:1.5px solid rgba(255,244,232,.16);color:var(--cream);padding:15px 20px}
+.btn:disabled{opacity:.5;filter:saturate(.5)}
+.or{display:flex;align-items:center;gap:12px;color:rgba(255,244,232,.42);font-size:12px;font-weight:600;margin:10px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,244,232,.16)}
+.codecard{background:rgba(255,244,232,.06);border:1.5px solid var(--line);border-radius:20px;padding:13px 14px}
+.codecard .lbl{font-size:12.5px;font-weight:700;margin-bottom:9px;color:rgba(255,244,232,.9)}
+.coderow{display:flex;gap:9px;align-items:center}
+.boxes{display:flex;gap:8px;flex:1;min-width:0;direction:ltr}
+.box{flex:1 1 0;min-width:0;width:0;height:50px;border-radius:14px;background:rgba(255,244,232,.08);border:1.5px solid rgba(255,244,232,.18);
+  color:var(--cream);font-family:inherit;font-size:21px;font-weight:700;text-align:center;outline:0;transition:border-color .2s, background .2s}
+.box:focus{border-color:rgba(240,130,98,.85);background:rgba(240,130,98,.14)}
+.gobtn{height:50px;padding:0 20px;border-radius:14px;background:rgba(255,244,232,.1);border:1.5px solid rgba(255,244,232,.2);
+  color:var(--cream);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:11px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;
+  background:rgba(255,244,232,.08);border:1px solid var(--line);color:rgba(255,244,232,.85);cursor:pointer;transition:.18s}
+.pill.on{background:linear-gradient(135deg,rgba(240,130,98,.95),rgba(226,85,75,.95));border-color:transparent;color:#FFF8F0;
+  box-shadow:0 12px 24px -12px rgba(226,85,75,.9)}
+.credits{margin-top:auto;padding-top:10px;text-align:center;font-size:11px;line-height:1.8;color:rgba(255,244,232,.45)}
+.credits b{color:rgba(255,244,232,.72);font-weight:700}
+
+/* ---------- room ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:rgba(255,244,232,.08);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--cream)}
+.toptitle{font-size:14px;font-weight:700;color:rgba(255,244,232,.8)}
+h2{font-weight:700;font-size:29px;line-height:1.25;margin-top:4px}
+.sub{font-size:14px;margin-top:8px;line-height:1.65;color:rgba(255,244,232,.68)}
+.ticket{margin-top:20px;position:relative;background:linear-gradient(160deg,#FFF7EC,#F9E3CB);border-radius:24px;padding:22px 18px 18px;
+  box-shadow:0 26px 46px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.9);color:var(--ink2);text-align:center;overflow:hidden}
+.ticket .lab{font-size:12px;font-weight:700;color:#9A5F4A;letter-spacing:.03em}
+.code{font-size:60px;font-weight:700;letter-spacing:.12em;line-height:1.15;margin:4px 0 2px;color:var(--ink);
+  direction:ltr; font-variant-numeric:tabular-nums}
+.code .d{color:var(--coral2)}
+.ticket .hint{font-size:11.5px;color:#8A6252}
+.ticket .actions{display:flex;gap:9px;margin-top:16px}
+.ticket .a{flex:1;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;border:0}
+.a.solid{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#FFF8F0}
+.a.line{background:rgba(44,18,32,.06);border:1.5px solid rgba(44,18,32,.14);color:var(--ink2)}
+.notch{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#31141F;transform:translateY(-50%)}
+.notch.r{right:-10px}.notch.l{left:-10px}
+.players{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px}
+.pl{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
+.av{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.av.me{background:linear-gradient(150deg,#F5B08C,#D9504A);color:#FFF8F0;box-shadow:0 14px 26px -12px rgba(217,80,74,.85)}
+.av.wait{background:rgba(255,244,232,.05);border:2.5px dashed rgba(255,244,232,.28);color:rgba(255,244,232,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+.pl .nm{font-size:13.5px;font-weight:600;color:rgba(255,244,232,.92);text-align:center;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .st{font-size:11px;color:rgba(255,244,232,.5)}
+.section{margin-top:12px}
+.section .h{font-size:13px;font-weight:700;color:rgba(255,244,232,.85);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.foot{margin-top:auto;padding-top:18px}
+.alt{text-align:center;margin-top:12px;font-size:12.5px;color:rgba(255,244,232,.55);font-weight:600;cursor:pointer}
+
+/* ---------- play ---------- */
+.progress{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.count{font-size:17px;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums}
+.count em{font-style:normal;color:rgba(255,244,232,.42);font-weight:600;font-size:14px}
+.bar{height:5px;border-radius:99px;background:rgba(255,244,232,.12);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--coral2));
+  transition:width .5s cubic-bezier(.3,.9,.3,1)}
+.rows{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.turn{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:rgba(255,244,232,.92)}
+.turn .dot{width:30px;height:30px;border-radius:50%;background:linear-gradient(150deg,#F5B08C,#D9504A);
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:#FFF8F0;box-shadow:0 10px 20px -10px rgba(217,80,74,.9)}
+.turn.mine .dot{animation:pulse 2s infinite}
+.qcard{position:relative;margin-top:14px;flex:1;padding:26px 22px 18px;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,#FFF7EC 0%,#FBE9D6 100%);color:var(--ink);border-radius:26px;
+  box-shadow:0 30px 50px -24px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.9);
+  animation:cardIn .38s cubic-bezier(.22,.9,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.quote{position:absolute;top:10px;right:18px;font-size:52px;line-height:1;color:rgba(217,80,74,.20);font-weight:700}
+.qtext{font-size:23px;font-weight:700;line-height:1.62;letter-spacing:-.005em;margin:auto 0}
+.qfoot{border-top:2px dashed rgba(58,27,39,.16);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qsub{font-size:11.5px;color:#9A5F4A;font-weight:600;display:flex;align-items:center;gap:7px}
+.qsub .sep{width:4px;height:4px;border-radius:50%;background:rgba(154,95,74,.5)}
+.mic{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#B0795F;font-weight:600}
+.tip{text-align:center;font-size:12.5px;color:rgba(255,244,232,.55);margin:12px 0}
+.two{display:flex;gap:9px}
+.two .btn{flex:1}
+.two .btn-ghost{flex:0 0 40%}
+
+/* ---------- end ---------- */
+.ring{display:flex;justify-content:center;margin:10px 0 0}
+.endtitle{font-weight:700;font-size:29px;line-height:1.25;margin-top:6px;text-align:center}
+.stats{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.stat{background:rgba(255,244,232,.06);border:1.5px solid rgba(255,244,232,.13);border-radius:18px;padding:13px 14px;
+  display:flex;align-items:center;gap:12px}
+.stat .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.stat .t{font-size:11.5px;color:rgba(255,244,232,.55);font-weight:600;margin-bottom:2px}
+.stat .v{font-size:14px;font-weight:700;color:var(--cream)}
+.stat>div:last-child{min-width:0;flex:1}
+.nextcard{margin-top:10px;border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(160deg,#FFF7EC,#FBE9D6);color:var(--ink2);cursor:pointer}
+.nextcard .l{font-size:11px;font-weight:700;color:#9A5F4A;letter-spacing:.03em}
+.nextcard .n{font-size:15px;font-weight:700;color:var(--ink);margin-top:3px}
+.nextcard .go{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--coral),var(--coral2));
+  display:flex;align-items:center;justify-content:center;flex:0 0 40px;box-shadow:0 12px 22px -12px rgba(217,80,74,.9)}
+
+/* ---------- misc ---------- */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(20,8,14,.92);border:1px solid rgba(255,244,232,.18);color:var(--cream);
+  padding:11px 18px;border-radius:14px;font-size:13.5px;font-weight:600;transition:.25s;z-index:99;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(12,4,9,.6);display:flex;align-items:flex-end;justify-content:center;z-index:60;
+  backdrop-filter:blur(3px);animation:fade .2s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet .inner{width:100%;max-width:560px;background:#2E1422;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid rgba(255,244,232,.14);animation:up .28s cubic-bezier(.22,.9,.3,1) both}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.sheet h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.sheet p{font-size:12.5px;color:rgba(255,244,232,.6);margin-bottom:14px}
+.sheet input{width:100%;background:rgba(255,244,232,.07);border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 15px;color:var(--cream);font-family:inherit;font-size:15px;outline:0;margin-bottom:12px}
+.sheet input:focus{border-color:rgba(240,130,98,.8)}
+.sheet .row{display:flex;gap:9px}
+.sheet .row .btn{flex:1}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+#home-pills{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#home-pills::-webkit-scrollbar{display:none}
+#home-pills .pill{flex:0 0 auto}
+
+#home .section .h{display:none}
+#home{justify-content:center}
+#home .credits{margin-top:26px}
+
+
+#chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips .pill{flex:0 0 auto}
+
+.foot .btn{width:100%}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="screen">
+    <div class="glow" style="width:300px;height:300px;background:rgba(233,103,79,.35);top:-120px;left:-80px"></div>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 120 120" fill="none">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5B08C"/><stop offset="1" stop-color="#D9504A"/></linearGradient></defs>
+        <circle cx="44" cy="60" r="29" stroke="url(#g1)" stroke-width="6.5"/>
+        <circle cx="76" cy="60" r="29" stroke="#FFF4E8" stroke-opacity=".55" stroke-width="6.5"/>
+        <path d="M60 44c6-7 16-5 16 4 0 8-11 14-16 19-5-5-16-11-16-19 0-9 10-11 16-4z" fill="url(#g1)"/>
+      </svg>
+      <h1>بيني وبينك</h1>
+      <div class="tag">٢٠٠ سؤال نقعد نتكلم بيهم</div>
+    </div>
+
+    <div class="deck">
+      <div class="dcard d1"><div class="lab">البداية</div><div class="q">إيه أول حاجة لاحظتها فيّا؟</div></div>
+      <div class="dcard d2"><div class="lab">الخوف</div><div class="q">إيه أكتر حاجة خايف تخسرها فينا؟</div></div>
+      <div class="dcard d3"><div class="lab">اللي بينا دلوقتي</div><div class="q">لو توصف اللي بينا في جملة واحدة من غير كلمة «حب»، هتقول إيه؟</div></div>
+    </div>
+
+    <div class="namefield">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="rgba(255,244,232,.6)" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21" stroke="rgba(255,244,232,.6)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="name" placeholder="اسمك (يظهر لصاحبك)" maxlength="20">
+    </div>
+
+    <div class="section">
+      <div class="h">هتبدأوا بأنهي باب؟</div>
+      <div class="chips" id="home-pills"></div>
+    </div>
+
+    <button class="btn btn-primary" id="btn-create" style="margin-top:14px">
+      اعمل روم جديد
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#FFF8F0" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="or">أو</div>
+
+    <div class="codecard">
+      <div class="lbl">ادخل بكود الروم</div>
+      <div class="coderow">
+        <div class="boxes">
+          <input class="box" inputmode="numeric" maxlength="1" aria-label="رقم">
+          <input class="box" inputmode="numeric" maxlength="1" aria-label="رقم">
+          <input class="box" inputmode="numeric" maxlength="1" aria-label="رقم">
+          <input class="box" inputmode="numeric" maxlength="1" aria-label="رقم">
+        </div>
+        <button class="gobtn" id="btn-join">دخول</button>
+      </div>
+    </div>
+
+    <div class="pills">
+      <span class="pill">٢٢ باب</span>
+      <span class="pill">٢٠٠ سؤال</span>
+      <span class="pill" id="btn-solo">العب لوحدك</span>
+    </div>
+
+    <div class="credits">تصميم: <b>البشمهندس محمد المهدي</b> · فكرة: <b>د. إيناس</b></div>
+  </section>
+
+  <!-- ============ ROOM ============ -->
+  <section id="room" class="screen hidden">
+    <div class="glow" style="width:320px;height:320px;background:rgba(233,103,79,.3);top:-140px;right:-100px"></div>
+    <div class="topbar">
+      <div class="iconbtn" id="room-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#FFF4E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="toptitle">روم جديد</div>
+      <div style="width:42px"></div>
+    </div>
+    <h2>الروم جاهز<br>ابعت الكود لصاحبك</h2>
+    <div class="sub">لما يدخل، هتلعبوا نفس الأسئلة في نفس الوقت،<br>وكل واحد بيشوف السؤال في دوره.</div>
+
+    <div class="ticket">
+      <div class="notch r"></div><div class="notch l"></div>
+      <div class="lab">كود الروم</div>
+      <div class="code" id="room-code">----</div>
+      <div class="hint">٤ أرقام، شغال لحد ما تقفلوا الروم</div>
+      <div class="actions">
+        <button class="a solid" id="btn-copy">نسخ الكود</button>
+        <button class="a line" id="btn-share">واتساب</button>
+      </div>
+    </div>
+
+    <div class="players" id="players"></div>
+
+    <div class="section">
+      <div class="h">هتبدأوا بأنهي باب؟</div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-primary" id="btn-start" disabled>مستنيين صاحبك يدخل…</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" class="screen hidden">
+    <div class="glow" style="width:320px;height:320px;background:rgba(233,103,79,.3);top:-140px;left:-100px"></div>
+    <div class="topbar">
+      <div class="iconbtn" id="play-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#FFF4E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="count" id="p-count"></div>
+      <div style="width:42px"></div>
+    </div>
+    <div class="bar"><i id="p-bar" style="width:0%"></i></div>
+
+    <div class="rows">
+      <span class="pill on" id="p-cat">—</span>
+      <div class="turn" id="p-turn"></div>
+    </div>
+
+    <div class="qcard" id="p-card">
+      <div class="quote">”</div>
+      <div class="qtext" id="p-q">…</div>
+      <div class="qfoot">
+        <div class="qsub" id="p-sub"></div>
+        <div class="mic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3z" stroke="#B0795F" stroke-width="1.8"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="#B0795F" stroke-width="1.8" stroke-linecap="round"/></svg>بصوت عالي</div>
+      </div>
+    </div>
+
+    <div class="tip" id="p-hint">خد وقتك، مفيش إجابة غلط</div>
+
+    <div class="two">
+      <button class="btn btn-primary" id="btn-next">التالي</button>
+      <button class="btn btn-ghost" id="btn-skip">سيبها</button>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="end" class="screen hidden">
+    <div class="glow" style="width:320px;height:320px;background:rgba(231,178,94,.2);top:-140px;left:50%;margin-left:-160px"></div>
+    <div class="ring" id="end-ring"></div>
+    <div class="endtitle" id="end-title">خلصتوا</div>
+    <div class="sub" id="end-sub" style="text-align:center"></div>
+    <div class="stats" id="end-stats"></div>
+    <div class="nextcard" id="end-next">
+      <div><div class="l">بابكم الجاي</div><div class="n" id="end-next-name">—</div></div>
+      <div class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="#FFF8F0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="foot">
+      <div class="two">
+        <button class="btn btn-primary" id="btn-again">روم جديد</button>
+        <button class="btn btn-ghost" id="btn-share-end">شارك</button>
+      </div>
+      <div class="alt" id="end-home">ارجع للرئيسية</div>
+    </div>
+    <div class="credits">تصميم: <b>البشمهندس محمد المهدي</b> · فكرة: <b>د. إيناس</b></div>
+  </section>
+
+</div>
+<div id="toast"></div>
+<script>window.__DATA__={"cats":[[1,"البداية",1],[2,"اللي بينا دلوقتي",1],[3,"اللي أنا شايفاه فيك",1],[4,"الخوف",1],[5,"اللي مش بنقوله",1],[6,"لما نختلف",1],[7,"الثقة والغيرة",1],[8,"الأهل",1],[9,"الفلوس",1],[10,"المستقبل",1],[11,"القرب والحدود",1],[12,"الطفولة واللي كبّرنا",2],[13,"الإحساس بالأمان",2],[14,"لما بنكون بعيد",2],[15,"الحاجات الصغيرة اللي بتفرق",2],[16,"الأصحاب والناس اللي حوالينا",2],[17,"الشغل والطموح",2],[18,"الاعتذار والمسامحة",2],[19,"الصراحة والكذب الصغير",2],[20,"الألم واللي عدّينا بيه",2],[21,"الحب في التفاصيل",2],[22,"إحنا بعد سنين",2]],"qs":[[1,1,"فاكر أول مرة حسّيت إن في حاجة بينا؟ إيه اللي حصل في اللحظة دي بالظبط؟"],[2,1,"إيه أول حاجة لاحظتها فيّا؟ مش الشكل، حاجة في الكلام أو في التصرف."],[3,1,"إيه اللي كنت خايف تقوله لي في أول شهر ومقلتهوش؟"],[4,1,"لو رجعنا لأول يوم، إيه اللي كنت هتعمله غير؟"],[5,1,"مين فينا اللي بدأ فعلًا؟ ولا إحنا الاتنين بنحكي الحكاية كل واحد بطريقة مختلفة؟"],[6,1,"إيه الحاجة اللي خلتك تقرر إن الموضوع ده يستاهل تكمل فيه؟"],[7,1,"في أول فترة، إيه اللي كنت بتعمله عشان يعجبني؟ ولسه بتعمله؟"],[8,1,"إيه أول موقف حسّيت فيه إنك بقيت مسؤول عني شوية؟"],[9,2,"لو توصف اللي بينا في جملة واحدة من غير كلمة «حب»، هتقول إيه؟"],[10,2,"إيه أحسن حاجة بتحصل بينا ومحدش فينا بيقولها بصوت عالي؟"],[11,2,"فاكر أول مرة زعلت مني؟ إيه اللي كنت فاكره ساعتها، وإيه اللي طلع غلط في اللي فهمته؟"],[12,2,"إيه اللي بتحتاجه مني ومش بتطلبه؟"],[13,2,"إيه أكتر حاجة بعملها بتفرحك وبتكسفك في نفس الوقت؟"],[14,2,"امتى آخر مرة حسّيت إني مش شايفاك صح؟"],[15,2,"لو أنا مش موجود أسبوع، إيه أول حاجة هتوحشك؟"],[16,2,"إيه العادة الصغيرة اللي بينا، اللي لو اختفت هتحس إن في حاجة ناقصة؟"],[17,2,"في حاجة جاية قريب هتغيّر روتيننا — إزاي بتفكر نعدّيها وإحنا لسه كويسين؟"],[18,2,"إيه الحاجة اللي بعملها ومش مدركة إنها بتوجعك؟"],[19,3,"إيه حاجة فيّ أنا نفسي مش شايفاها وأنت شايفها؟"],[20,3,"إيه أكتر حاجة فيك بتخاف إني ألاحظها؟"],[21,3,"لو تسأل أصحابك عني، هتقولهم إيه؟ ولو تسألني أنا عنك، هقول إيه؟"],[22,3,"لو اللي جاي احتاج منك تتنازل عن حاجة عزيزة عليك، إيه أول حاجة هتفكر فيها؟"],[23,3,"إيه موقف بينا غيّر رأيك فيّ؟ للأحسن ولا للوحش؟"],[24,3,"إيه أكتر حاجة بتضايقك فيّ وبتحس إنها مش هتتغير؟"],[25,3,"إيه حاجة أنا بعملها بتخليك تحس إنك محبوب من غير كلام؟"],[26,3,"إيه اللي نفسك أقولك عليه قدام الناس ومش بقوله؟"],[27,4,"إيه أكتر حاجة خايف تخسرها فينا؟"],[28,4,"إيه أول مرة حسّيت إنك ممكن تخسرني؟ إيه اللي عملته بعدها؟"],[29,4,"إيه اللي بيخوّفك في نفسك لما تبقى معايا؟"],[30,4,"إيه الحاجة اللي جاية وخايف منها، وإيه اللي مستنيها بفارغ الصبر؟"],[31,4,"إيه أكتر سيناريو بتفكر فيه بالليل ومبتقولوش؟"],[32,4,"لو في حاجة واحدة تقدر تأكدها لي عشان أبطّل أخاف، هتكون إيه؟"],[33,4,"خايف تبقى زي مين من اللي حواليك في تعامله مع اللي بيحبه؟"],[34,4,"إيه الحاجة اللي خايف إنك تكررها من علاقة قديمة؟"],[35,4,"إيه اللي بيخليك تحس إنك مش كفاية ليّا؟ ومين اللي حطّ الفكرة دي في دماغك؟"],[36,4,"لو قلت لك «أنا خايفة من حاجة»، إيه أول حاجة هتعملها؟"],[37,5,"إيه حاجة كنت عايز تقولها لي أكتر من مرة، وكل مرة تسكت؟"],[38,5,"إيه اللي بيمنعك تقول الحاجة اللي في دماغك بالظبط؟"],[39,5,"إيه أقسى حاجة قلتها لي؟ وإيه اللي كنت بتحسه وقتها، وإيه اللي فهمته بعدين؟"],[40,5,"إيه اللي بتخبيه عني عشان «مش يستاهل»؟"],[41,5,"في حاجة في يومك بتحكيها لحد تاني ومش بتحكيها لي؟ ليه؟"],[42,5,"إيه حاجة أنا قلتها وكنت عايز أرجّعها؟"],[43,5,"لو مفيش خوف من زعلي، إيه أول حاجة هتقولها؟"],[44,5,"إيه السؤال اللي نفسك أسأله لك ومش بسأله؟"],[45,5,"إيه الحاجة اللي بتحس إنك لازم تشرحها لي ومش عارف تبدأ منين؟"],[46,5,"إيه اللي أنا مش عارفاه عنك وعايزني أعرفه؟"],[47,6,"لما نتخانق، إيه اللي بيحصل جواك قبل ما ترد؟"],[48,6,"إيه الحاجة اللي بتعملها في الخناقة وبتعرف بعدين إنها غلط؟"],[49,6,"إيه اللي بتحتاجه مني وقت الخلاف ومش بتقوله؟"],[50,6,"مين فينا بيسكت الأول عادةً؟ والسكوت ده بيعمل فيك إيه؟"],[51,6,"إيه الموضوع اللي بنتخانق فيه دايماً ومش بنحلّه؟"],[52,6,"لو أنا غلطت ومش قادرة أعترف، إيه اللي هيخليك تسيبها وتعدّي؟"],[53,6,"إيه أصعب حاجة في إنك تقول «أنا غلطت»؟"],[54,6,"إيه اللي بيخليك تحس إن الخناقة خلصت فعلًا؟ كلمة؟ حضن؟ وقت؟"],[55,6,"إيه حاجة أنا بعملها وقت الزعل بتخليك تحس إنك لوحدك؟"],[56,6,"فاكر أول خناقة كبيرة بينا؟ إيه اللي كنت متأكد منه ساعتها وطلع غلط؟"],[57,7,"إيه معنى الثقة عندك بالظبط؟ مش الكلمة، حاجة بتتعمل."],[58,7,"إيه اللي بيكسر الثقة أكتر: الغلط نفسه ولا الإخفاء؟"],[59,7,"إيه اللي بيصحّي الغيرة عندك؟ وإيه اللي بيهدّيها؟"],[60,7,"إيه أسرع حاجة فهمتها عني غلط في الأول، وإيه اللي خلاك تكتشف إنك غلطت؟"],[61,7,"إيه اللي محتاج تعرفه عني دايماً عشان تحس إنك مطمّن؟"],[62,7,"لو في حد تاني بيعجبك، إيه اللي هتعمله في الإحساس ده؟ وهتقوله لي؟"],[63,7,"إيه الفرق بين إنك تغار وإنك تخاف؟"],[64,7,"إيه الحاجة اللي لو اكتشفت إنها مخّبية عنك هتحس إنها خيانة؟"],[65,7,"إيه اللي بتحتاجه مني عشان تحس إنك آمن؟"],[66,7,"ثقتك فيّ بتتبني إزاي: بكلامي ولا بأفعالي اللي بتتكرر؟ وإيه اللي بيكسرها أسرع؟"],[67,8,"إيه الحاجة اللي في بيتكم نفسك تاخدها لبيتنا؟"],[68,8,"إيه الحاجة اللي في بيتكم خايف تكررها؟"],[69,8,"إيه اللي أهلك لازم يعرفوه عني ومش عارف تقوله؟"],[70,8,"لو أهلي وأهلك اختلفوا، أنت هتقف فين؟ وإيه اللي هيصعب عليك؟"],[71,8,"قدامنا أول مرة هنتعامل فيها مع أهل بعض — إزاي بتفكر تدخلها؟"],[72,8,"إيه اللي خايف إنه يبقى مشكلة بينا بسبب العيلة؟"],[73,8,"إيه الشكل اللي بتتمنى بيتنا يبقى عليه؟"],[74,8,"لو في حاجة في تربيتك مش عايز تنقلها لأولادك، إيه هي؟"],[75,9,"إيه أول حاجة اتعلمتها عن الفلوس من بيتكم وخايف إنها تفرق بينا؟"],[76,9,"إيه اللي في اللي جاي محتاج نتفق عليه قبل ما يحصل، مش بعده؟"],[77,9,"إيه الحاجة اللي بتصرف عليها ومش عايز حد يناقشك فيها؟"],[78,9,"لو فلوسنا بقت قليلة، إيه أول حاجة هتتخلى عنها؟"],[79,9,"مين المفروض يمسك الفلوس في البيت؟ وليه؟"],[80,9,"لما نتكلم عن صرفنا إحنا الاتنين، إيه اللي بتحس إنه «كتير»؟ وإيه اللي بتحس إنه لازم؟"],[81,9,"لو أنا كسبت أكتر منك، ده بيعمل فيك إيه؟"],[82,9,"فاكر أول مرة اختلفنا على حاجة مادية؟ إيه اللي كنت شايفه ساعتها، وإيه اللي شايفه دلوقتي؟"],[83,10,"إيه شكل يوم عادي بينا بعد خمس سنين؟"],[84,10,"إيه اللي حصل بينا ونفسك يتكرر بنفس الشكل تاني؟"],[85,10,"إيه اللي أنت عايزه في حياتك ومش متأكد إني عايزاه معاك؟"],[86,10,"لو خططك اتغيرت تماماً، إيه اللي مش هيتغير؟"],[87,10,"إيه أصعب قرار ممكن ناخده مع بعض؟"],[88,10,"إيه اللي نفسك نبدأه دلوقتي ومأجّله؟"],[89,10,"لو أنا اخترت طريق مختلف عن اللي أنت متوقعه، هتعمل إيه؟"],[90,10,"إيه الحاجة اللي بتخاف إن الوقت يعدّي وإحنا لسه بنقول «بعدين»؟"],[91,10,"إيه اللي عايز يفضل فاكره عننا بعد سنين؟"],[92,10,"إيه الحلم اللي مش بتقوله لحد، وخايف إنه يتعارض مع اللي بينا؟"],[93,11,"إيه الحاجة اللي بتخليك تحس إنك قريب مني أكتر من أي كلام؟"],[94,11,"إيه الحد اللي مش بتحب حد يعدّيه؟ ولو أنا؟"],[95,11,"إيه اللي بتحتاجه لما تكون تعبان ومش عايز كلام؟"],[96,11,"لو أنا احتاجت مساحة، هتفسّرها إزاي؟"],[97,11,"إيه اللي هيخليك تحس إننا جاهزين للخطوة الجاية؟ ولا مفيش حاجة اسمها جاهزين؟"],[98,11,"إيه اللي عملته في يوم صعب عليّ وأنا مش فاكرة إني شكرتك عليه؟"],[99,11,"إيه اللي بتعمله لما تحس إنك لوحدك حتى وإحنا مع بعض؟"],[100,11,"لو تسألني سؤال واحد بس وتضمن إن الإجابة هتكون صادقة، هتسأل إيه؟"],[101,12,"إيه أول حاجة في طفولتك نفسك تحكيها لي بالتفصيل، ومحكيهاش لحد قبلي؟"],[102,12,"إيه الحاجة اللي كنت بتعملها وأنت صغير، ولو شوفتني بعملها دلوقتي هتفتكر إن فيّا حاجة منك؟"],[103,12,"مين الشخص اللي في طفولتك نفسك أعرّفه عليه؟ وإيه اللي كان بيعمله معاك؟"],[104,12,"إيه الحاجة اللي كنت خايف منها وأنت صغير، ولسه بتخاف منها دلوقتي؟"],[105,12,"إيه أكتر حاجة كانت بتفرحك وأنت صغير، وإيه اللي فيها لسه بتعمله؟"],[106,12,"لو قابلت نفسك وأنت عيل صغير، هتقول له إيه عني؟"],[107,12,"إيه الحكاية اللي بتتكسف تحكيها عن طفولتك وخايف إنها تغيّر شكلي في عينك؟"],[108,12,"إيه اللي كنت بتحتاجه وأنت صغير ومحدش فهمه وقتها؟"],[109,12,"إيه أول مرة حسّيت إنك بقيت كبير؟ وإيه اللي خلّاك تحس كده؟"],[110,12,"إيه اللي كنت بتعمله وأنت صغير عشان تلفت نظر حد كبير؟ وبتعمله معايا لحد دلوقتي؟"],[111,13,"إيه أكتر حاجة بتخليك تنام مرتاح بعد يوم معايا؟"],[112,13,"إمتى حسّيت معايا بأمان أكتر من أي حد تاني؟ وإيه اللي كان مختلف؟"],[113,13,"إيه اللي بيكسر إحساسك بالأمان بسرعة، حتى لو الحكاية صغيرة؟"],[114,13,"إيه اللي بتعمله لما تحس إنك مش آمن ومش عايز تقول؟"],[115,13,"لو الأمان بينا كان ناقص، هتعرف من إيه قبل ما أقول؟"],[116,13,"إيه الحاجة اللي بتحتاج تسمعها مني في يوم وحش عشان تحس إنك مش لوحدك؟"],[117,13,"بتحس إنك آمن معايا أكتر ولا في البيت؟ وإيه الفرق؟"],[118,13,"لو حسّيت إن مكانك مش مضمون في حياتي، إيه أول علامة هتشوفها؟"],[119,13,"لو أنا قعدت ساكتة يوم كامل، إيه أول حاجة هتخطر في بالك؟"],[120,13,"إيه اللي بيخليك تحس إنك تقدر تكون ضعيف معايا من غير ما تخاف؟"],[121,14,"لما بنبقى بعيد، إيه الحاجة اللي بتحس إنك مسؤول عنها فيّ ومش قادر تعملها؟"],[122,14,"إيه اللي بتعمله في أول ساعة بعد ما تسيبني؟"],[123,14,"إيه اللي بيخليك مطمّن وأنت بعيد، وإيه اللي بيخليك قلقان؟"],[124,14,"فاكر أطول مرة كنا بعيد فيها؟ إيه اللي اتغير فيك بعدها؟"],[125,14,"إيه الحاجة اللي بتخاف إنها تحصل لما بنبقى بعيد؟"],[126,14,"لو مفيش نت ولا تليفون أسبوع، إيه اللي هتكتشفه عننا؟"],[127,14,"إيه اللي بتقوله لي على التليفون ومش هتقوله وش لوش؟"],[128,14,"لما بترجع من سفر أو غياب، إيه أول حاجة بتدور عليها فيّ؟"],[129,14,"إيه اللي نفسك نعمله لما نرجع نتقابل بعد غياب، ومش بنعمله؟"],[130,15,"إيه أصغر حاجة أنا بعملها وبتفرق في يومك كله؟"],[131,15,"إيه حاجة صغيرة أنا مش بعملها وأنت مستنيها ومش بتطلبها؟"],[132,15,"إيه التفصيلة اللي خلتك تحس إن في حاجة بينا في أول أسبوع؟"],[133,15,"لو هتختار حاجة واحدة صغيرة تتكرر كل يوم بينا، هتكون إيه؟"],[134,15,"إيه اللي بتعمله عشان تخفف عليّ من غير ما أطلب؟"],[135,15,"إيه الحاجة اللي شوفتها مني مرة ولسه فاكرها لحد دلوقتي؟"],[136,15,"إيه الحاجة الصغيرة اللي بتزعّلك أكتر من اللازم وبتكسف تقولها؟"],[137,15,"إيه الفرق بين هدية كبيرة وحاجة صغيرة في وقتها الصح؟"],[138,15,"إيه اللي بينا بقى عادة من غير ما نقرر، ونفسك يفضل عادة؟"],[139,16,"إيه أول انطباع أخدوه أصحابك عني؟ وإيه اللي قالوه بعدين؟"],[140,16,"مين من صحابك بتحس إنه فهم اللي بينا بسرعة؟ ومين لسه مش فاهم؟"],[141,16,"إيه اللي بتقوله لصحابك عن مشاكلنا؟ وإيه اللي مبيطلعش منهم؟"],[142,16,"لو صاحبك قال لك حاجة وحشة عني، هتعمل إيه؟ وهتقولها لي؟"],[143,16,"إيه اللي بتخاف إن الناس تفهمه غلط في علاقتنا؟"],[144,16,"مين الشخص اللي في حياتك بتحس إنه بيأثر علينا أكتر من اللازم؟"],[145,16,"إيه اللي بتعمله لما تحس إن حد من برّه بقى داخل بينا؟"],[146,16,"إيه الحاجة اللي الناس فاكراها عن علاقتنا وغلط تمامًا؟"],[147,16,"إيه كلمة سمعتها من حد برّه عننا وخّلتك تشوفنا بشكل تاني؟"],[148,17,"إيه الحاجة اللي نفسك تشتغل عليها وبتخاف أقولك إنها بتاخدك مني؟"],[149,17,"لو شغلك احتاج تسافر سنة، هتقرر إزاي؟ وهتقرر لوحدك ولا معايا؟"],[150,17,"إيه الحاجة اللي في طموحك مش متأكد إني هفهمها؟"],[151,17,"إيه اللي بتحس إنه نجاح ومحدش شايفه غيرك؟"],[152,17,"إيه اللي بتخاف إن الشغل ياخده منك ومش هتلاحظ غير بعدين؟"],[153,17,"لو طموحك اتأخر سنين وإحنا مع بعض، إيه اللي هيصعب عليك أكتر: الوقت ولا إحساسك إنك مش كفاية؟"],[154,17,"إيه الحاجة اللي مستعد تسيبها عشان علاقتنا؟ وإيه اللي مش هتسيبه؟"],[155,17,"إيه اللي نفسك أعمله في يومك عشان أدعمك ومش بعمله؟"],[156,17,"إيه اللي هيخليك تبطّأ في طموحك لو حسّيت إنه بيبعدك عني؟"],[157,18,"إيه الاعتذار اللي لسه بتفكر فيه وندمت إنك مقلتهوش في وقته؟"],[158,18,"لما تعتذر، إيه اللي بتحتاجه مني عشان تعرف إنها اتقبلت؟"],[159,18,"لما تسامح، إيه اللي بيسيب أثر؟ وإنك تنسى خالص، ده ممكن أصلًا؟"],[160,18,"إيه حاجة سامحتني عليها ولسه فيها أثر؟"],[161,18,"إيه اللي بيخليك تعتذر بسرعة، وإيه اللي بيخليك تتأخر؟"],[162,18,"لو اعتذرت لي ومسامحتكش على طول، إيه اللي هتعمله؟"],[163,18,"إيه الحاجة اللي صعب تسامح فيها حتى لو حبيت؟"],[164,18,"إيه أول حاجة بتعملها لما تحس إنك لازم تسامح نفسك؟"],[165,18,"فاكر أول مرة اعتذرت لي؟ إيه اللي كان صعب فيه؟"],[166,19,"إيه الكذبة الصغيرة اللي بتقولها عشان متزعّلنيش؟"],[167,19,"إيه الفرق عندك بين إنك تخّبي حاجة وإنك تكدب؟"],[168,19,"لو سألتك سؤال وإجابته هتوجعني، هتقول الحقيقة على طول؟"],[169,19,"إيه الحاجة اللي بتخاف الصراحة فيها تخرّب أكتر من السكوت؟"],[170,19,"إمتى آخر مرة قلت لي حاجة مش كلها صح؟ وإيه اللي خلاك؟"],[171,19,"إيه اللي يخليك تحس إنك مش قادر تقول الحقيقة ليّا؟"],[172,19,"لو عرفت إن حد مننا كدب كذبة صغيرة، إيه اللي بيوجع أكتر: الكذبة ولا إنه افتكر إنك مش هتعرف؟"],[173,19,"إيه الحاجة اللي نفسك أكون صريحة معاك فيها ومش بعرف؟"],[174,19,"إيه أصغر كذبة ممكن تكسر ثقة كبيرة؟"],[175,20,"إيه أصعب حاجة عدّينا بيها مع بعض؟ وإيه اللي فضل منها؟"],[176,20,"إيه اللي بتحمله لوحدك ومش عايز تحمّلني منه؟"],[177,20,"إيه الوجع اللي مش بتحب حد يشوفك فيه؟ وإيه اللي بيخليك تسمح لي أشوفه؟"],[178,20,"إيه الحاجة اللي عدّت في حياتك ولسه بتأثر فيك ومحدش عارف؟"],[179,20,"إيه اللي بتعمله عشان تكمّل في يوم مش قادر فيه؟"],[180,20,"إيه أقسى حاجة شوفتها فيّا؟ وإيه اللي فهمته عني منها؟"],[181,20,"لو الألم رجع تاني، إيه اللي هتعمله مختلف عن المرة اللي فاتت؟"],[182,20,"إيه حاجة قديمة بينا لسه بتوجعك ومش عارف تسيبها؟"],[183,20,"إيه اللي بيمنعك تطلب مساعدة لما تحتاجها؟"],[184,21,"إيه الحاجة اللي بتعملها عشان تعّبر عن حبك ومحدش بيفهمها غيري؟"],[185,21,"إيه الحاجة اللي بتعملها لي وبتفتكر فيها حد تاني من حياتك؟"],[186,21,"إيه التفصيلة اللي بتعرفها عني من غير ما أقول؟"],[187,21,"إيه الفرق بين حد بيحبك وحد فاهمك؟"],[188,21,"إيه التفصيلة اللي نفسك أراعيها فيك ومش واخدة بالي؟"],[189,21,"إيه الحاجة اللي بتعملها في يومك عشان اليوم يبقى ليه معنى، ونفسك تشاركها معايا؟"],[190,21,"إيه اللي بتعمله عشان تحس إنك بتختارني كل يوم؟"],[191,21,"إيه الحاجة اللي بتخليك تقول لنفسك «ده أنا عارفها صح»؟"],[192,22,"لو تقعد معايا بعد عشر سنين، إيه أول حاجة هتقولها لي؟"],[193,22,"إيه الحاجة اللي بتخاف إنها تتغير فينا بعد سنين؟"],[194,22,"إيه اللي فينا لو اتغير هتحس إنه مش إحنا خلاص؟"],[195,22,"لما نتخانق بعد سنين، إيه اللي بتتمنى يفضل موجود بينا؟"],[196,22,"إيه الحاجة اللي نفسك تبقى في بيتنا بعد سنين ومش موجودة دلوقتي؟"],[197,22,"لو ولادنا سألونا إحنا اتقابلنا إزاي، مين هيحكي؟"],[198,22,"إيه الحاجة اللي عايز تعّلمها لي بعد سنين؟"],[199,22,"لو شوفتنا في صورة بعد سنين، إيه اللي نفسك يبان فيها؟"],[200,22,"إيه اللي نفسك تسألني عنه بعد سنين وتخاف تسأله دلوقتي؟"]]};</script>
+<script>/* ================= بيني وبينك ================= */
+const DATA = window.__DATA__;
+const CATS = DATA.cats, QS = DATA.qs;
+const QMAP = Object.fromEntries(QS.map(q=>[q[0],q]));
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+const ar = n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const catName = id=>(CATS.find(c=>c[0]==id)||[0,''])[1];
+const shuffle = a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const firstName = n=>((n||'').trim().split(/\s+/)[0])||'صاحبك';
+
+const S={name:'',mode:null,seat:0,code:null,room:null,solo:null,cat:'all',busy:false,es:null};
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+function show(id){['home','room','play','end'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+
+/* ---------- realtime: MQTT over WSS (public broker, retained state) ---------- */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const MQTT_CDN=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
+
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src=src; s.async=true;
+    s.onload=()=>res(true); s.onerror=()=>rej(new Error('load '+src));
+    document.head.appendChild(s);
+  });
+}
+async function ensureLib(){
+  if(window.mqtt) return;
+  for(const u of MQTT_CDN){ try{ await loadScript(u); if(window.mqtt) return; }catch(e){} }
+  throw new Error('mqtt lib');
+}
+function hash6(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*0x01000193)>>>0;}return h.toString(36).padStart(7,'0').slice(-6);}
+const topicFor=code=>'byny/v1/'+code+'-'+hash6('byny-v1-'+code);
+const topic=()=>topicFor(S.code);
+
+function connectBroker(url){
+  return new Promise((resolve,reject)=>{
+    let settled=false;
+    let c;
+    try{
+      c=window.mqtt.connect(url,{clientId:'byny-'+Math.random().toString(16).slice(2,10),clean:true,
+        reconnectPeriod:4000,connectTimeout:9000,keepalive:30});
+    }catch(e){ return reject(e); }
+    const to=setTimeout(()=>{ if(!settled){settled=true; try{c.end(true);}catch(e){} reject(new Error('timeout')); } },11000);
+    c.on('connect',()=>{ if(!settled){settled=true; clearTimeout(to); resolve(c);} });
+    c.on('error',e=>{ if(!settled){settled=true; clearTimeout(to); try{c.end(true);}catch(_){} reject(e);} });
+  });
+}
+async function ensureClient(){
+  if(S.client && S.client.connected) return S.client;
+  if(S.client){ try{S.client.end(true);}catch(e){} S.client=null; }
+  await ensureLib();
+  for(const url of BROKERS){
+    try{
+      const c=await connectBroker(url);
+      c.on('message',(t,payload)=>{
+        if(t!==topic()) return;
+        let st; try{ st=JSON.parse(payload.toString()); }catch(e){ return; }
+        if(st && st.t==='hello'){ if(S.mode==='room'&&S.room){ pubState(S.room).catch(()=>{}); } return; }
+        applyState(st);
+      });
+      c.on('connect',()=>{ if(S.code) c.subscribe(topic(),{qos:1}); });
+      S.client=c; S.broker=url;
+      return c;
+    }catch(e){ /* try next broker */ }
+  }
+  throw new Error('no broker');
+}
+function subTopic(c){
+  return new Promise((res,rej)=>c.subscribe(topic(),{qos:1},e=>e?rej(e):res()));
+}
+function pubState(state){
+  return new Promise((res,rej)=>{
+    if(!S.client) return rej(new Error('no client'));
+    S.client.publish(topic(),JSON.stringify(state),{qos:1,retain:true},e=>e?rej(e):res());
+  });
+}
+/* wait for the retained state to arrive after subscribing */
+function waitState(ms){
+  return new Promise(res=>{
+    const started=Date.now();
+    const tick=()=>{
+      if(S.room) return res(S.room);
+      if(Date.now()-started>ms) return res(null);
+      setTimeout(tick,120);
+    };
+    tick();
+  });
+}
+function applyState(st){
+  if(!st||!st.qs) return;
+  if(S.room){
+    const a=st.v||0,b=S.room.v||0;
+    if(a<b) return;
+    if(a===b && (st.upd||0)===(S.room.upd||0)) return;
+  }
+  S.room=st;
+  if(S.mode==='room') route();
+}
+async function push(patch){
+  const base=S.room||{};
+  const st=Object.assign({},base,patch,{v:(base.v||0)+1,upd:Date.now(),code:S.code});
+  S.room=st; route();
+  try{ await pubState(st); }catch(e){ toast('النت قطع شوية… جرّب تاني'); }
+}
+
+/* ---------- questions ---------- */
+function pickQuestions(cat){
+  const pool = cat==='all' ? QS.slice() : QS.filter(q=>q[1]===Number(cat));
+  const sh = shuffle(pool.slice());
+  return sh.slice(0,Math.min(20,sh.length)).map(q=>q[0]);
+}
+const getG = ()=> S.mode==='room' ? S.room : S.solo;
+
+/* ---------- room lifecycle ---------- */
+async function createRoom(){
+  if(S.busy) return; S.busy=true;
+  try{
+    await ensureClient();
+    S.code=String(1000+Math.floor(Math.random()*9000));
+    S.room=null;
+    S.mode='room'; S.seat=0;
+    await subTopic(S.client);
+    const st={v:1,upd:Date.now(),code:S.code,cat:S.cat,qs:pickQuestions(S.cat),idx:0,turn:0,
+      started:false,skipped:{},createdAt:Date.now(),players:{p0:{name:S.name||'أنت'}}};
+    S.room=st; route();
+    await pubState(st);
+  }catch(e){ console.error(e); toast('مش قادر أفتح روم دلوقتي. اتأكد من النت.'); S.mode=null; show('home'); }
+  S.busy=false;
+}
+
+async function joinRoom(code){
+  if(S.busy) return; S.busy=true;
+  try{
+    await ensureClient();
+    S.code=code; S.room=null;
+    await subTopic(S.client);
+    try{ S.client.publish(topic(),JSON.stringify({t:'hello',upd:Date.now()}),{qos:1}); }catch(e){}
+    const st=await waitState(4500);
+    if(!st){ toast('مفيش روم بالكود ده — اتأكد من الأرقام'); S.busy=false; return; }
+    const p=st.players||{};
+    if(p.p0&&p.p1){ toast('الروم ده كامل'); S.busy=false; return; }
+    const seat=p.p0?1:0;
+    S.mode='room'; S.seat=seat; S.room=st; route();
+    const players=Object.assign({},p,{['p'+seat]:{name:S.name||'صاحبك'}});
+    await push({players});
+  }catch(e){ console.error(e); toast('مش قادر أدخل الروم. اتأكد من النت والكود.'); }
+  S.busy=false;
+}
+
+function leave(silent){
+  if(!silent && S.mode==='room' && S.room){
+    const p=Object.assign({},S.room.players||{});
+    delete p['p'+S.seat];
+    const stillThere=Object.keys(p).length>0;
+    const st=Object.assign({},S.room,{players:p,v:(S.room.v||0)+1,upd:Date.now()});
+    try{
+      if(stillThere) pubState(st);
+      else if(S.client) S.client.publish(topic(),'',{qos:1,retain:true}); // clear room
+    }catch(e){}
+  }
+  if(S.client && S.code){ try{ S.client.unsubscribe(topic()); }catch(e){} }
+  S.mode=null;S.room=null;S.code=null;S.solo=null; show('home');
+}
+
+async function startGame(){
+  if(!S.room) return;
+  await push({started:true,startedAt:Date.now()});
+}
+async function restartRoom(){
+  if(!S.room) return;
+  await push({started:false,idx:0,turn:0,skipped:{},qs:pickQuestions(S.room.cat)});
+}
+async function advance(skip){
+  const g=getG(); if(!g) return;
+  if(S.mode==='room'){
+    if(g.idx>=g.qs.length) return;
+    const skipped=Object.assign({},g.skipped||{});
+    if(skip) skipped[g.qs[g.idx]]=1;
+    await push({skipped,idx:Math.min(g.idx+1,g.qs.length),turn:g.turn===0?1:0});
+  }else{
+    const g2=S.solo;
+    if(skip){ g2.skipped=g2.skipped||{}; g2.skipped[g2.qs[g2.idx]]=1; }
+    g2.idx=Math.min(g2.idx+1,g2.qs.length);
+    g2.turn=g2.turn===0?1:0;
+    route();
+  }
+}
+function startSolo(){
+  S.mode='solo';
+  S.solo={qs:pickQuestions(S.cat),idx:0,turn:0,skipped:{},startedAt:Date.now(),players:{p0:{name:S.name||'أنت'}}};
+  route();
+}
+
+/* ---------- routing ---------- */
+function route(){
+  if(S.mode==='room'){
+    if(!S.room) return;
+    if(!S.room.started){ renderRoom(); show('room'); return; }
+    if(S.room.idx>=S.room.qs.length){ renderEnd(); show('end'); return; }
+    renderPlay(); show('play'); return;
+  }
+  if(S.mode==='solo'){
+    if(S.solo.idx>=S.solo.qs.length){ renderEnd(); show('end'); return; }
+    renderPlay(); show('play'); return;
+  }
+  show('home');
+}
+
+/* ---------- render: room ---------- */
+function renderRoom(){
+  const v=S.room; if(!v) return;
+  $('#room-code').innerHTML=String(S.code).split('').map((d,i)=>`<span class="${i%2?'':'d'}">${d}</span>`).join('');
+  const p=v.players||{};
+  const cell=seat=>{
+    const pl=p['p'+seat], me=seat===S.seat;
+    if(pl) return `<div class="pl"><div class="av me">${esc((firstName(pl.name)[0]||'؟'))}</div>
+      <div class="nm">${esc(firstName(pl.name))}${me?' (أنت)':''}</div><div class="st">جاهز</div></div>`;
+    return `<div class="pl"><div class="av wait">؟</div><div class="nm">مستنيين صاحبك…</div><div class="st">لسه مدخلش</div></div>`;
+  };
+  $('#players').innerHTML=cell(0)+cell(1);
+  const both=!!(p.p0&&p.p1);
+  const btn=$('#btn-start');
+  btn.disabled=!both;
+  btn.textContent = both?'يلا نبدأ':'مستنيين صاحبك يدخل…';
+  const mine=S.seat===0;
+  $('#chips').innerHTML=[['all','كل الأبواب'],...CATS.map(c=>[String(c[0]),c[1]])]
+    .map(([id,name])=>`<span class="pill ${String(v.cat)===id?'on':''}" data-cat="${id}" ${mine?'':'style="opacity:.65"'}>${esc(name)}</span>`).join('');
+  if(mine) $$('#chips .pill').forEach(el=>el.onclick=()=>{
+    const cat=el.dataset.cat==='all'?'all':Number(el.dataset.cat);
+    push({cat,qs:pickQuestions(cat),idx:0,turn:0});
+  });
+}
+
+/* ---------- render: play ---------- */
+function renderPlay(){
+  const g=getG(); if(!g) return;
+  const q=QMAP[g.qs[g.idx]];
+  const total=g.qs.length;
+  $('#p-count').innerHTML=`${ar(g.idx+1)} <em>من ${ar(total)}</em>`;
+  $('#p-bar').style.width=(g.idx/total*100).toFixed(1)+'%';
+  $('#p-cat').textContent=q?catName(q[1]):'';
+  $('#p-q').textContent=q?q[2]:'';
+  $('#p-sub').innerHTML=`سؤال ${ar(g.idx+1)} من ${ar(total)} <span class="sep"></span> باب ${esc(q?catName(q[1]):'')}`;
+  const p=g.players||{};
+  const otherSeat=1-(g.turn||0);
+  const otherName=firstName((p['p'+otherSeat]||{}).name);
+  const mine = S.mode==='solo' ? true : (g.turn===S.seat);
+  const turn=$('#p-turn');
+  turn.classList.toggle('mine',mine);
+  turn.innerHTML = mine
+    ? `<span class="dot">${esc(firstName((p['p'+S.seat]||{}).name)[0]||'أ')}</span> دورك`
+    : `<span class="dot" style="background:linear-gradient(150deg,#F2A6A0,#C96F6F)">${esc(otherName[0]||'؟')}</span> دور ${esc(otherName)}`;
+  $('#btn-next').disabled=!mine;
+  $('#btn-skip').disabled=!mine;
+  $('#p-hint').textContent = mine ? 'خد وقتك، مفيش إجابة غلط' : `${otherName} بيجاوب دلوقتي — اسمعه للآخر`;
+  const card=$('#p-card');
+  card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+}
+
+/* ---------- render: end ---------- */
+function renderEnd(){
+  const g=getG(); if(!g) return;
+  const total=g.qs.length, answered=Math.min(g.idx,total);
+  const skipped=Object.keys(g.skipped||{}).length;
+  const dur=Math.max(0,Math.round((Date.now()-(g.startedAt||Date.now()))/1000));
+  const mm=Math.floor(dur/60), ss=dur%60;
+  const counts={};
+  for(let i=0;i<answered;i++){const q=QMAP[g.qs[i]];if(q)counts[q[1]]=(counts[q[1]]||0)+1;}
+  let top=null; for(const k in counts) if(!top||counts[k]>counts[top]) top=k;
+  const catId=(g.cat==='all'||g.cat===undefined)?null:Number(g.cat);
+  const curIdx=catId?CATS.findIndex(c=>c[0]===catId):-1;
+  const nextCat = catId ? CATS[(curIdx+1)%CATS.length] : (top?CATS.find(c=>c[0]===Number(top)):CATS[0]);
+  const pct=total?answered/total:0;
+  $('#end-ring').innerHTML=ringSvg(answered,total,pct);
+  $('#end-title').textContent = answered>=total ? `خلصتوا الـ${ar(total)}` : 'قعدتوا مع بعض';
+  $('#end-sub').textContent = `${ar(mm)} دقيقة و${ar(ss)} ثانية — ${ar(answered)} سؤال من ${ar(total)}`;
+  $('#end-stats').innerHTML=[
+    stat(ICON.heart,'أكتر باب اتكلمتوا فيه', top?`${esc(catName(Number(top)))} — ${ar(counts[top])} أسئلة`:'لسه بدري'),
+    stat(ICON.clock,'الوقت',`${ar(mm)} دقيقة`),
+    stat(ICON.chat,'أسئلة سيبتموها', skipped?`${ar(skipped)} أسئلة — تقدر ترجع لهم بعدين`:'ولا سؤال')
+  ].join('');
+  const nc=$('#end-next');
+  if(nextCat){
+    nc.classList.remove('hidden');
+    $('#end-next-name').textContent=`${esc(nextCat[1])} — ${ar(QS.filter(q=>q[1]===nextCat[0]).length)} سؤال`;
+    nc.onclick=()=>{
+      const cat=nextCat[0];
+      if(S.mode==='room') push({cat,qs:pickQuestions(cat),idx:0,turn:0,started:true,startedAt:Date.now(),skipped:{}});
+      else { S.cat=cat; startSolo(); }
+    };
+  } else nc.classList.add('hidden');
+}
+const ICON={
+  heart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z" stroke="#F5B08C" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  clock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#E7B25E" stroke-width="1.8"/><path d="M12 8v4.4l3 1.8" stroke="#E7B25E" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  chat:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-8 8H7l-4 3V12a8 8 0 018-8h2a8 8 0 018 8z" stroke="#F2A6A0" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+};
+function stat(icon,t,v){
+  return `<div class="stat"><div class="ic" style="background:rgba(240,130,98,.16)">${icon}</div>
+    <div><div class="t">${t}</div><div class="v">${v}</div></div></div>`;
+}
+function ringSvg(done,total,pct){
+  const R=56,C=2*Math.PI*R;
+  return `<svg width="148" height="148" viewBox="0 0 140 140">
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5B08C"/><stop offset="1" stop-color="#D9504A"/></linearGradient></defs>
+    <circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,244,232,.10)" stroke-width="8"/>
+    <circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round"
+      stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 70 70)" style="transition:stroke-dashoffset .8s ease"/>
+    <text x="70" y="72" text-anchor="middle" font-family="Cairo" font-weight="700" font-size="38" fill="#FFF4E8">${ar(done)}</text>
+    <text x="70" y="94" text-anchor="middle" font-family="Cairo" font-weight="600" font-size="13" fill="rgba(255,244,232,.62)">من ${ar(total)}</text>
+  </svg>`;
+}
+
+/* ---------- wiring ---------- */
+function boot(){
+  const boxes=[...document.querySelectorAll('.box')];
+  boxes.forEach((b,i)=>{
+    b.addEventListener('input',()=>{
+      b.value=b.value.replace(/\D/g,'').slice(0,1);
+      if(b.value&&i<3) boxes[i+1].focus();
+    });
+    b.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!b.value&&i>0)boxes[i-1].focus();});
+    b.addEventListener('paste',e=>{
+      const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
+      if(t){e.preventDefault();t.split('').forEach((d,k)=>{if(boxes[k])boxes[k].value=d;});boxes[Math.min(t.length,3)].focus();}
+    });
+  });
+  const code=()=>boxes.map(b=>b.value).join('');
+  const nameEl=$('#name');
+  nameEl.addEventListener('input',()=>S.name=nameEl.value.trim());
+
+  $('#btn-create').onclick=()=>{S.name=nameEl.value.trim();createRoom();};
+  $('#btn-join').onclick=()=>{const c=code();if(c.length!==4){toast('اكتب الـ٤ أرقام');return;}S.name=nameEl.value.trim();joinRoom(c);};
+  $('#btn-solo').onclick=()=>{S.name=nameEl.value.trim();startSolo();};
+  $('#btn-copy').onclick=async()=>{try{await navigator.clipboard.writeText(String(S.code));toast('اتنسخ الكود');}catch(e){toast('الكود: '+S.code);}};
+  $('#btn-share').onclick=()=>{
+    const url=location.origin+location.pathname+'?r='+S.code;
+    const txt=`يلا نلعب «بيني وبينك» — كود الروم ${S.code}\n${url}`;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  };
+  $('#btn-start').onclick=startGame;
+  $('#room-back').onclick=()=>leave();
+  $('#play-back').onclick=()=>leave();
+  $('#btn-next').onclick=()=>advance(false);
+  $('#btn-skip').onclick=()=>advance(true);
+  $('#btn-again').onclick=()=>{ if(S.mode==='room') restartRoom(); else startSolo(); };
+  $('#btn-share-end').onclick=()=>{
+    const g=getG()||{idx:0,qs:[]};
+    const txt=S.mode==='room'
+      ? `خلصنا ${ar(Math.min(g.idx,g.qs.length))} سؤال في «بيني وبينك» 🎉\nجرّبوا انتوا كمان: ${location.origin+location.pathname}`
+      : `لعبت «بيني وبينك» — ٢٠٠ سؤال نقعد نتكلم بيهم 🎉\n${location.origin+location.pathname}`;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  };
+  $('#end-home').onclick=()=>leave(true);
+
+  const r=new URLSearchParams(location.search).get('r');
+  if(r&&/^\d{4}$/.test(r)) r.split('').forEach((d,i)=>{if(boxes[i])boxes[i].value=d;});
+
+  $('#home-pills').innerHTML=[['all','كل الأبواب'],...CATS.map(c=>[String(c[0]),c[1]])]
+    .map(([id,name])=>`<span class="pill ${S.cat===id?'on':''}" data-cat="${id}">${esc(name)}</span>`).join('');
+  $$('#home-pills .pill').forEach(el=>el.onclick=()=>{
+    S.cat=el.dataset.cat;
+    $$('#home-pills .pill').forEach(p=>p.classList.toggle('on',p===el));
+  });
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible' && S.mode==='room' && S.client && S.code){
+      try{ S.client.publish(topic(),JSON.stringify({t:'hello',upd:Date.now()}),{qos:1}); }catch(e){}
+    }
+  });
+}
+window.__S=S;
+document.addEventListener('DOMContentLoaded',boot);
+</script>
+</body>
+</html>
